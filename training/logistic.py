@@ -1,10 +1,9 @@
 """Logistic regression: predict each flight's chance of being late.
 
 Uses airline, departure hour, origin and destination, all one-hot encoded.
-Trains on the training weeks and scores on validation.
+Trains on the training months and scores on validation.
 
-Validation PR-AUC: 0.268 (the airline-only baseline is 0.236).
-DayOfWeek was tried and dropped: it lowered the score to 0.260.
+Validation PR-AUC (July 2025): 0.458 (the airline-only baseline is 0.309).
 """
 
 from split import train, val

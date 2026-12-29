@@ -1,9 +1,9 @@
 """Baseline: predict each flight's chance of being late from its airline alone.
 
-Each airline's late rate comes from the training weeks only, then is used as
+Each airline's late rate comes from the training months only, then is used as
 the score for every validation flight. Later models must beat this.
 
-Validation PR-AUC: 0.236 (random guessing is about 0.205).
+Validation PR-AUC (July 2025): 0.309 (random guessing is about 0.289).
 """
 
 from split import train, val
