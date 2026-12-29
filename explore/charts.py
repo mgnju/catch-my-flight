@@ -32,14 +32,14 @@ arrived["late"] = arrived["ArrDelay"] >= 15
 late_rate = arrived.groupby("Reporting_Airline")["late"].mean().sort_values(ascending=True)
 # print(late_rate)
 
-# ax = late_rate.plot.barh()
-# ax.set_title('Share of flights arriving 15+ minutes late, January 2025')
-# ax.set_xlabel('Share of flights late')
-# ax.set_ylabel('Airline')
-# ax.axvline(arrived["late"].mean(), color="gray", linestyle="--")
+ax = late_rate.plot.barh()
+ax.set_title('Share of flights arriving 15+ minutes late, January 2025')
+ax.set_xlabel('Share of flights late')
+ax.set_ylabel('Airline')
+ax.axvline(arrived["late"].mean(), color="gray", linestyle="--")
 
-# ax.figure.tight_layout()
-# ax.figure.savefig("images/late_by_airline.png")
+ax.figure.tight_layout()
+ax.figure.savefig("images/late_by_airline.png")
 
 arrived['dep_hour'] = arrived["CRSDepTime"] // 100
 

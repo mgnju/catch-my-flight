@@ -2,7 +2,7 @@
 
 Predicts whether a US domestic flight will arrive 15 or more minutes late, using only what is known before departure.
 
-This is a practice project for learning ML step by step. The model is trained and tested; serving it through an API is next.
+This is a practice project for learning ML step by step. The model is trained, tested on a later week, and served through a small FastAPI service.
 
 ## Results
 
@@ -76,6 +76,52 @@ python3 training/predict_one.py  # scores one example flight
 
 Run every script from the project folder, because the data and model paths start there.
 
+## Use the API
+
+Train the model first, as above. Then start the server from the project folder:
+
+```bash
+python3 -m uvicorn app:app --reload
+```
+
+Send it a flight:
+
+```bash
+curl -X POST http://127.0.0.1:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"airline": "F9", "origin": "MCO", "dest": "DTW", "departure": "20:10", "distance": 957, "planned_minutes": 160}'
+```
+
+```json
+{"probability": 0.313, "high_risk": true}
+```
+
+The probability is rounded here, and may change slightly if you retrain the model.
+
+| Field             | Meaning                                          |
+| ----------------- | ------------------------------------------------ |
+| `airline`         | Two-character airline code, such as `F9`         |
+| `origin`, `dest`  | Three-letter airport codes, such as `MCO`        |
+| `departure`       | Scheduled departure in local time, 24-hour clock |
+| `distance`        | Miles between the airports                       |
+| `planned_minutes` | Scheduled length of the trip, in minutes         |
+
+`high_risk` is true when the probability is 0.30 or more. Read it as "more likely than usual to be late", not "will be late" (see [Limitations](#limitations)).
+
+Codes can be upper or lower case. Airlines and airports the model hasn't seen are rejected with a 422 error, and so are distances or times of 0 or less.
+
+Interactive docs are at `http://127.0.0.1:8000/docs`, and `GET /health` shows whether the server is up.
+
+## Run the tests
+
+```bash
+python3 -m pytest
+```
+
+The tests need `model.joblib`, so train the model first.
+
+## Files
+
 | File                      | What it does                                                         |
 | ------------------------- | -------------------------------------------------------------------- |
 | `explore/look.py`         | Prints 10 random flights                                             |
@@ -86,3 +132,5 @@ Run every script from the project folder, because the data and model paths start
 | `training/logistic.py`    | Trains and scores logistic regression                                |
 | `training/boosted.py`     | Trains and scores XGBoost, including on the test week, then saves it |
 | `training/predict_one.py` | Loads the saved model and scores one flight                          |
+| `app.py`                  | Serves the saved model with FastAPI                                  |
+| `tests/test_app.py`       | Tests the API                                                        |

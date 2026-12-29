@@ -3,3 +3,7 @@ matplotlib
 scikit-learn
 xgboost
 joblib
+fastapi
+uvicorn
+pytest
+httpx
